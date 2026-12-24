@@ -37,7 +37,7 @@ const { spawn, execFileSync } = require("child_process");
 
 const PROJECT = path.resolve(__dirname, "..");
 const SKETCH = path.join(PROJECT, "ozdenui-panel");
-const SKETCH_FILES = ["ozdenui-panel.ino", "web_files.h"];
+const SKETCH_FILES = ["ozdenui-panel.ino", "local_name.h", "web_files.h"];
 const FIRMWARE = path.join(PROJECT, "firmware");
 const SIZES_FILE = path.join(FIRMWARE, "sizes.json");
 const CLI = process.env.ARDUINO_CLI || "arduino-cli";

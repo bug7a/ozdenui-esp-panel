@@ -12,6 +12,7 @@ number of the failed ones (exit code 1). Run tools/make-web-files.js first.
 - Forget this Wi-Fi: back to the own network, the password stays.
 - The API: 401 with no password, 403 from another site, 200 with the password and no Origin (curl).
 - The update over Wi-Fi: the wrong files are told, the right one is written, the page opens again.
+- The .local name: IPv4 has an answer, and so has IPv6 ("there is none": a browser must not wait for it).
 - No board: the page shows made-up values and says so.
 
 USAGE: node tools/check.js                     against the drawn board (tools/fake-board.js): seconds
@@ -35,6 +36,7 @@ const http = require("http");
 const path = require("path");
 const fs = require("fs");
 const os = require("os");
+const dgram = require("dgram");
 const { spawn } = require("child_process");
 
 const PROJECT = path.resolve(__dirname, "..");
@@ -582,6 +584,72 @@ const checkLongLife = async function (browser, report) {
 
 // *** NO BOARD:
 
+// *** THE .LOCAL NAME (only the sketch answers to it):
+
+const LOCAL_NAME = "ozdenui-panel.local";
+const NAMES_ADDRESS = "224.0.0.251"; // mDNS: everybody on the network hears it
+const NAMES_PORT = 5353;
+const TYPE_A = 1;
+const TYPE_AAAA = 28; // an IPv6 address
+const HOME_ADDRESS = Buffer.from([127, 0, 0, 1]);
+const ONLY_ADDRESS = Buffer.from([0, 1, 0x40]); // the end of an NSEC record: of all the types, only A
+
+const nameQuestion = function (name, type) {
+    const parts = name.split(".").map(function (part) { return Buffer.concat([Buffer.from([part.length]), Buffer.from(part)]); });
+    return Buffer.concat([Buffer.from([0, 9, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0])].concat(parts, [Buffer.from([0, 0, type, 0, 1])]));
+};
+
+const isThisComputer = function (address) {
+    return Object.values(os.networkInterfaces()).flat().some(function (one) { return one.address === address; });
+};
+
+// Sends the packets, then waits for an answer that is right: true or false
+// port 0: as a program that knows only the usual DNS. 5353: as the computers and the phones do
+const hearsName = async function (port, packets, isRight) {
+    const socket = dgram.createSocket({ type: "udp4", reuseAddr: true });
+    let hasHeard = false;
+    socket.on("error", function () { });
+    // WHY only from here: a real board on the same network answers to the same name
+    socket.on("message", function (answer, from) {
+        const isAnswer = answer.length > 12 && (answer[2] & 0x80) !== 0;
+        if (isAnswer && isThisComputer(from.address) && isRight(answer)) hasHeard = true;
+    });
+    await new Promise(function (resolve) { socket.bind(port, resolve); });
+    if (port === NAMES_PORT) socket.addMembership(NAMES_ADDRESS);
+    const isHeard = await becomes(async function () {
+        packets.forEach(function (packet) { socket.send(packet, NAMES_PORT, NAMES_ADDRESS); });
+        await wait(200);
+        return hasHeard;
+    }, 5000);
+    socket.close();
+    return isHeard;
+};
+
+const checkLocalName = async function (browser, report) {
+
+    await startBoard({ password: PANEL_PASSWORD });
+    const address = nameQuestion(LOCAL_NAME, TYPE_A);
+    const newAddress = nameQuestion(LOCAL_NAME, TYPE_AAAA);
+
+    report(await hearsName(0, [address], function (answer) { return answer.subarray(-4).equals(HOME_ADDRESS); }), LOCAL_NAME + " has its address");
+    report(await hearsName(0, [newAddress], function (answer) { return answer.readUInt16BE(6) === 0 && (answer[3] & 15) === 0; }), "no IPv6 address: it says so at once");
+    report(await hearsName(NAMES_PORT, [newAddress], function (answer) {
+        return answer.includes(HOME_ADDRESS) && answer.subarray(-3).equals(ONLY_ADDRESS);
+    }), "also to the computers and the phones, with the address they need");
+    report(await hearsName(0, [nameQuestion("OZDENUI-Panel.Local", TYPE_A)], function (answer) { return answer.subarray(-4).equals(HOME_ADDRESS); }), "large letters are the same name");
+
+    const head = [0, 9, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0];
+    const broken = [
+        head,
+        head.concat([0xC0, 12, 0, 1, 0, 1]), // a name that jumps to itself
+        head.concat([63, 97, 97]), // a part longer than the packet
+        head.concat([0xC0]),
+        Array.from(address.subarray(0, address.length - 3)),
+    ].map(function (bytes) { return Buffer.from(bytes); });
+    report(await hearsName(0, broken.concat([address]), function (answer) { return answer.subarray(-4).equals(HOME_ADDRESS); }), "a broken question does not stop it");
+
+};
+
 const checkNoBoard = async function (browser, report) {
 
     const types = { ".htm": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css" };
@@ -628,6 +696,7 @@ const CHECKS = [
     { title: "The first run", run: checkFirstRun },
     { title: "The update over Wi-Fi", run: checkUpdate },
     { title: "A board on a wall", run: checkLongLife, isSketchOnly: true },
+    { title: "The .local name", run: checkLocalName, isSketchOnly: true },
     { title: "No board", run: checkNoBoard },
 ];
 

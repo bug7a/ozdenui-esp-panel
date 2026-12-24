@@ -32,7 +32,7 @@ const CONFIG = {
     firmwareManifest: "firmware/manifest.json",
 
     // *** THE PROJECT:
-    version: "0.1.0",
+    version: "0.1.1",
     // The repository is opened at the release (../plan.md): until then these links lead nowhere
     githubURL: "https://github.com/bug7a/ozdenui-esp-panel",
     useTemplateURL: "https://github.com/bug7a/ozdenui-esp-panel/generate",
@@ -52,9 +52,9 @@ const CONFIG = {
     pageSize: "53 KB", // gzipped, as the board sends it. Also in index.htm (description, <noscript>) and js/texts.js
     fontSize: "119 KB", // Open Sans (regular and bold, as WOFF2)
     fontTimes: 2, // the font is more than twice the page
-    flashUsed: "360 KB", // the sketch with the page (ESP8266; arduino-cli: code in flash)
+    flashUsed: "342 KB", // the sketch with the page (ESP8266; arduino-cli: code in flash)
     flashTotal: "1 MB", // its program space
-    flashShare: 35, // %
+    flashShare: 33, // %
     ramShare: 39, // %
     historySize: 40, // the values a graph keeps while the page is open (HISTORY_SIZE in panel.js)
     license: "Apache 2.0",

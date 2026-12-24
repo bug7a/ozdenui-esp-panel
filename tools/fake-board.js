@@ -130,7 +130,7 @@ const readState = function () {
     const state = {
         name: "ozdenui-panel",
         board: IS_ESP32 ? "ESP32-D0WD-V3" : "ESP8266",
-        firmware: "0.1.0",
+        firmware: "0.1.1",
         ip: board.isOwnNetwork ? "192.168.4.1" : "192.168.1.42",
         wifi: board.isOwnNetwork ? "ozdenui-panel" : board.savedNetwork,
         ownNetwork: board.isOwnNetwork,

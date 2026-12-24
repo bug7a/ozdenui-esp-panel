@@ -180,7 +180,9 @@ const makeProgram = function (name, sketchFolder) {
     const folder = path.join(WORK, "sketches", name); // WHY not in WORK: only on Windows the program has another name (.exe)
     fs.mkdirSync(folder, { recursive: true });
     fs.writeFileSync(path.join(folder, name + ".ino"), code);
-    fs.copyFileSync(path.join(PROJECT, "ozdenui-panel/web_files.h"), path.join(folder, "web_files.h"));
+    ["local_name.h", "web_files.h"].forEach(function (file) {
+        fs.copyFileSync(path.join(PROJECT, "ozdenui-panel", file), path.join(folder, file));
+    });
 
     const target = makePath(path.join(folder, name));
     runInShell("cd " + makePath(HOST) + " && make -s -j" + os.cpus().length + " FORCE32=0 OPTZ=-O1"

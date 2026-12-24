@@ -299,7 +299,7 @@ switch:
 | Windows: "A device attached to the system is not functioning" | The newest driver of the CH340 chip refuses some boards. Go back to an older one (many report that 3.5 works): Device Manager > Ports > the board > Driver > Roll Back Driver. |
 | The network `ozdenui-panel` is not there | The board is on a network already, or the upload is not finished. Look at the Serial Monitor at 115200: it writes its address. |
 | It can not join my network | The chips know only **2.4 GHz** Wi-Fi. A name for 2.4 and 5 GHz together is fine; a 5 GHz one is not in the list. |
-| `ozdenui-panel.local` does not open | Some phones and networks do not know `.local` names, and Chrome on a Mac can wait about 5 seconds for one: use the number. Your router lists it, and it can give the board the same number every time. |
+| `ozdenui-panel.local` does not open | Some phones and networks do not know `.local` names, or need seconds for one (Chrome on a Mac can wait about 5 seconds for an ESP32, Windows asks your router first): use the number. Your router lists it, and it can give the board the same number every time. |
 | I forgot the password of the panel | Hold the button of the board (BOOT or FLASH) for 5 seconds **while it runs**. It forgets the network and the password and opens its own network. |
 | I want another Wi-Fi | Forget this Wi-Fi in the panel. Or do nothing: when its network is away for 15 seconds, the board opens its own (with the password of the panel). |
 | "Sketch too big" | Tools > Partition Scheme > Minimal SPIFFS (1.9MB APP with OTA). Upload it once with USB. |
@@ -334,7 +334,7 @@ node tools/check.js              # tries all of it in a hidden Chrome (npm insta
 
 | Folder | What is in it |
 |---|---|
-| `ozdenui-panel/` | The sketch, and the page in it (`web_files.h`: made by the tool, do not edit it). |
+| `ozdenui-panel/` | The sketch, the page in it (`web_files.h`: made by the tool, do not edit it), and what answers to the `.local` name of an ESP8266 (`local_name.h`). |
 | `web/` | The page: `panel.js` (what you see), `device.js` (asks the board), `basic/` and `comp/` (the library). |
 | `tools/` | The tools above; `sketch-on-pc.js` (the sketch itself as a program of a computer, for `check.js --sketch`), `compile-all.js` (every chip). |
 

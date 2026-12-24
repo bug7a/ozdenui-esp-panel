@@ -8,7 +8,7 @@ Writes a copy of the sketch in which the examples of "YOUR OWN VALUES" are real 
 sensor, a switch, a slider, a button and their functions. The checks compile and run this copy too, so the examples a
 person reads in the sketch are code that works.
 
-USAGE: node tools/example-sketch.js <folder>     writes <folder>/ozdenui-panel/ (the sketch, web_files.h)
+USAGE: node tools/example-sketch.js <folder>     writes <folder>/ozdenui-panel/ (the sketch and its files)
 
 Started Date: December 2026
 Webpage: https://bug7a.github.io/ozdenui-esp-panel/
@@ -58,5 +58,7 @@ replaceOnce("void loopMine() {\n", "void loopMine() {\n    if (sensorValue(\"soi
 const target = path.join(folder, "ozdenui-panel");
 fs.mkdirSync(target, { recursive: true });
 fs.writeFileSync(path.join(target, "ozdenui-panel.ino"), sketch);
-fs.copyFileSync(path.join(SKETCH_FOLDER, "web_files.h"), path.join(target, "web_files.h"));
+["local_name.h", "web_files.h"].forEach(function (name) {
+    fs.copyFileSync(path.join(SKETCH_FOLDER, name), path.join(target, name));
+});
 console.log("Written: " + target);

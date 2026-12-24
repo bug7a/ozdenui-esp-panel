@@ -130,7 +130,7 @@ SAMPLES.platformio = [
 
 // What the sketch writes on a new board (the printf lines of ozdenui-panel.ino)
 SAMPLES.serial = [
-    'ozdenui-panel 0.1.0 (ESP32-D0WD-V3)',
+    'ozdenui-panel 0.1.1 (ESP32-D0WD-V3)',
     'Its own network: ozdenui-panel (password: 12345678)',
     'Open http://ozdenui-panel.local or http://192.168.4.1',
 ].join("\n");
@@ -141,7 +141,7 @@ SAMPLES.state = [
     '{',
     '    "name": "ozdenui-panel",',
     '    "board": "ESP32-D0WD-V3",',
-    '    "firmware": "0.1.0",',
+    '    "firmware": "0.1.1",',
     '    "ip": "192.168.1.42",',
     '    "wifi": "home-wifi",',
     '    "ownNetwork": false,',

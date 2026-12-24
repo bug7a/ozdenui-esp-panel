@@ -242,7 +242,7 @@ Device.createSample = function (isNew = new URLSearchParams(location.search).has
     return {
         name: "ozdenui-panel",
         board: "ESP32",
-        firmware: "0.1.0",
+        firmware: "0.1.1",
         ip: isNew ? Device.SAMPLE_OWN_IP : Device.SAMPLE_HOME_IP,
         wifi: isNew ? Device.SAMPLE_OWN_NETWORK : "home-wifi",
         ownNetwork: !!isNew,

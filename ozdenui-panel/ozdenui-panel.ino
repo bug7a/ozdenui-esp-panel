@@ -42,9 +42,9 @@ SPDX-License-Identifier: Apache-2.0
 #if defined(ESP8266)
 #include <ESP8266WiFi.h>
 #include <ESP8266WebServer.h>
-#include <ESP8266mDNS.h>
 #include <EEPROM.h>
 #include <WiFiUdp.h>
+#include "local_name.h"
 #else
 #include <WiFi.h>
 #include <WebServer.h>
@@ -161,7 +161,7 @@ void loopMine() {
 const char* HOST_NAME = "ozdenui-panel";         // its name, its own network and its .local address. Two boards: two names
 const char* OWN_NETWORK_PASSWORD = "12345678";   // for the first run (8 is the shortest). Then the panel password opens it
 const char* PANEL_USER = "admin";                // the user name of HTTP Basic (curl -u admin:my-password ...)
-const char* FIRMWARE = "0.1.0";
+const char* FIRMWARE = "0.1.1";
 const unsigned long WIFI_WAIT_MS = 15000;        // a network that does not answer in this time is not there
 const unsigned long RETRY_EVERY_MS = 60000;      // on its own network, how often it tries the saved network again
 const unsigned long OWN_NETWORK_LINGER_MS = 90000; // after the first run: the phone reads the new address, then it closes
@@ -220,6 +220,9 @@ const bool LED_IS_ON_WHEN_LOW = false;
 #endif
 
 DNSServer dnsServer;
+#if defined(ESP8266)
+LocalName localName;
+#endif
 const byte DNS_PORT = 53;
 
 #if defined(ESP8266)
@@ -320,7 +323,7 @@ void loop() {
 
     server.handleClient();
 #if defined(ESP8266)
-    MDNS.update();
+    localName.update();
 #endif
     if (isOwnNetwork) dnsServer.processNextRequest();
     watchButton();
@@ -492,8 +495,12 @@ void closeOwnNetwork() {
 
 // WHY again after a change: the name is given on the network the board is on
 void startAddressName() {
+#if defined(ESP8266)
+    localName.begin(HOST_NAME, currentAddress());
+#else
     MDNS.end();
     if (MDNS.begin(HOST_NAME)) MDNS.addService("http", "tcp", 80);
+#endif
 }
 
 IPAddress currentAddress() {
@@ -579,6 +586,9 @@ void watchOwnNetwork(bool isOnNetwork) {
 void watchHomeNetwork(bool isOnNetwork) {
 
     if (isOnNetwork) {
+#if defined(ESP8266)
+        if (networkLostAt != 0) startAddressName(); // WHY: the network can give another address (the library of the ESP32 sees it)
+#endif
         networkLostAt = 0;
         return;
     }

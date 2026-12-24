@@ -39,6 +39,8 @@ page draws a card for every line of `SENSORS`, `SWITCHES`, `SLIDERS`, `BUTTONS`.
   update, so avoid it.
 - An update over Wi-Fi is taken only when the file carries `UPDATE_MARK` with the name of this chip. Keep that check: a
   file of another chip makes a board that never starts again.
+- The `.local` name of an ESP8266 is answered by `ozdenui-panel/local_name.h`, not by ESP8266mDNS: that library says
+  nothing to a question for an IPv6 address, and Chrome on a Mac waits 5 seconds for it. An ESP32 uses its own ESPmDNS.
 - Every time comparison goes through `isTime()` or a difference: `millis()` starts again from 0 after 49 days.
 
 ## Checks
