@@ -604,6 +604,8 @@ const checkNoBoard = async function (browser, report) {
     report(await statusText(tab) === "Örnek değerler", "made-up values, and it says so (" + await statusText(tab) + ")");
     report(await tab.evaluate(function () { return !!view.graphs.soil && !!view.switches.pump && !!view.sliders.dryAt && !!view.buttons.door; }), "with an example of your own values");
     report(!(await isCut(tab)), "nothing is cut on a phone");
+    await tab.evaluate(function () { view.lblName.plainText = "greenhouse-behind-the-house"; });
+    report(!(await isCut(tab)), "a long name of a board leaves room for the state");
     await tab.close();
 
     tab = await openPage(browser, webPage + "?new=1", report);

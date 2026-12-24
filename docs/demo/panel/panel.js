@@ -359,9 +359,9 @@ const createHeader = function (width) {
     HGroup({ width: width, height: "auto", align: "left center", gap: 12, padding: [2, 4] });
 
         VGroup({ width: "auto", height: "auto", align: "left top", gap: 2, grow: 1 });
-        that.css = { minWidth: "0px" };
-            view.lblName = Label({ text: tx("none"), fontSize: 26, bold: 1, textColor: TEXT_COLOR, ellipsis: 1 });
-            view.lblSubtitle = Label({ text: tx("none"), fontSize: 14, textColor: TEXT_SOFT, ellipsis: 1 });
+        that.css = { minWidth: "0px", flex: "1 1 0px" }; // WHY: a long name gets its "...", and the state stays on the screen
+            view.lblName = Label({ text: tx("none"), fontSize: 26, bold: 1, textColor: TEXT_COLOR, ellipsis: 1, css: { maxWidth: "100%" } });
+            view.lblSubtitle = Label({ text: tx("none"), fontSize: 14, textColor: TEXT_SOFT, ellipsis: 1, css: { maxWidth: "100%" } });
         endGroup();
 
         // GROUP: Status pill

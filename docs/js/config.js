@@ -66,7 +66,7 @@ const CONFIG = {
         { path: "/basic/basic.min.css", bytes: 4135, gzipBytes: 1053 },
         { path: "/comp/components.min.js", bytes: 87115, gzipBytes: 24421 },
         { path: "/device.js", bytes: 6948, gzipBytes: 2675 },
-        { path: "/panel.js", bytes: 30000, gzipBytes: 9865 },
+        { path: "/panel.js", bytes: 30059, gzipBytes: 9885 },
         { path: "/basic/LICENSE", bytes: 608, gzipBytes: 412 },
     ],
 
