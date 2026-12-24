@@ -674,6 +674,14 @@ const checkNoBoard = async function (browser, report) {
     report(!(await isCut(tab)), "nothing is cut on a phone");
     await tab.evaluate(function () { view.lblName.plainText = "greenhouse-behind-the-house"; });
     report(!(await isCut(tab)), "a long name of a board leaves room for the state");
+    await tab.evaluate(function (letters) {
+        Device.sample.hasPassword = true;
+        lastState.hasPassword = true;
+        updateForm.file = new File([Uint8Array.from(atob(letters), function (letter) { return letter.charCodeAt(0); })], "new.bin");
+        installFirmware();
+    }, makeFirmware("esp32", { isSmall: true }).toString("base64"));
+    report(await becomes(function () { return tab.evaluate(function () { return updateForm.step === "starting"; }); }), "an update of the made-up board is sent");
+    report(await becomes(function () { return tab.evaluate(function () { return updateForm.step === "" && updateForm.message === tx("updateDone"); }); }), "and it ends");
     await tab.close();
 
     tab = await openPage(browser, webPage + "?new=1", report);

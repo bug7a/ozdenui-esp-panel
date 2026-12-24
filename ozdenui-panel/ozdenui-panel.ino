@@ -161,7 +161,7 @@ void loopMine() {
 const char* HOST_NAME = "ozdenui-panel";         // its name, its own network and its .local address. Two boards: two names
 const char* OWN_NETWORK_PASSWORD = "12345678";   // for the first run (8 is the shortest). Then the panel password opens it
 const char* PANEL_USER = "admin";                // the user name of HTTP Basic (curl -u admin:my-password ...)
-const char* FIRMWARE = "0.1.1";
+const char* FIRMWARE = "0.1.2";
 const unsigned long WIFI_WAIT_MS = 15000;        // a network that does not answer in this time is not there
 const unsigned long RETRY_EVERY_MS = 60000;      // on its own network, how often it tries the saved network again
 const unsigned long OWN_NETWORK_LINGER_MS = 90000; // after the first run: the phone reads the new address, then it closes

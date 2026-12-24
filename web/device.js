@@ -218,6 +218,7 @@ Device.passwordHeaders = function () {
 
 // *** THE SAMPLE BOARD: values that move like the real ones
 
+Device.SAMPLE_RESTART_MS = 1500; // after an update the board is off for a moment
 Device.SAMPLE_JOIN_MS = 2500; // as long as it takes a board to join a network
 Device.SAMPLE_LINGER_MS = 6000; // the own network stays this long after the first run (OWN_NETWORK_LINGER_MS is longer)
 Device.SAMPLE_OWN_IP = "192.168.4.1";
@@ -242,7 +243,7 @@ Device.createSample = function (isNew = new URLSearchParams(location.search).has
     return {
         name: "ozdenui-panel",
         board: "ESP32",
-        firmware: "0.1.1",
+        firmware: "0.1.2",
         ip: isNew ? Device.SAMPLE_OWN_IP : Device.SAMPLE_HOME_IP,
         wifi: isNew ? Device.SAMPLE_OWN_NETWORK : "home-wifi",
         ownNetwork: !!isNew,
@@ -327,7 +328,7 @@ Device.updateSample = function (onProgress) {
             if (percent < 100) return;
             clearInterval(timer);
             const state = Device.readSample();
-            Device.sample.startedAt = Date.now();
+            Device.sample.startedAt = Date.now() + Device.SAMPLE_RESTART_MS;
             resolve(state);
         }, STEP_MS);
     });
@@ -364,7 +365,7 @@ Device.readSample = function () {
         temperature: sample.temperature,
         button: (now < sample.buttonUntil) ? 1 : 0,
         heap: sample.heap,
-        uptime: now - sample.startedAt,
+        uptime: Math.max(0, now - sample.startedAt),
         led: sample.led,
         brightness: sample.brightness,
     };

@@ -246,7 +246,7 @@ const history = {}; // key -> the last values of a graph (kept when the page is 
 // The Wi-Fi card: what is written stays when the page is made again
 const wifiForm = { networks: null, isSearching: false, chosen: "", password: "", panelPassword: "", newPassword: "" };
 // The update: what is chosen stays when the page is made again. step: "", "ready", "sending", "starting"
-const updateForm = { step: "", file: null, message: "", isBad: 0, uptimeBefore: 0 };
+const updateForm = { step: "", file: null, message: "", isBad: 0, acceptedAt: 0 };
 let lastState = null;
 let status = "wait";
 let isReading = false;
@@ -1018,8 +1018,8 @@ const installFirmware = function () {
 
     setUpdateStep("sending", tx("updateSending").replace("{percent}", 0));
     Device.update(updateForm.file, showPercent)
-        .then(function (state) {
-            updateForm.uptimeBefore = state.uptime;
+        .then(function () {
+            updateForm.acceptedAt = Date.now();
             setUpdateStep("starting", tx("updateStarting"));
             setStatus("wait");
         })
@@ -1034,6 +1034,12 @@ const onUpdateRefused = function (error) {
 };
 
 // The board answers again with the new firmware: its page can be a new one too
+// WHY not "it is on for a shorter time than before": a board updated in its first seconds can be on for longer when it
+// answers again, and the page would wait for ever
+const hasStartedAgain = function (state) {
+    return state.uptime < Date.now() - updateForm.acceptedAt;
+};
+
 const finishUpdate = function () {
     setUpdateStep("", tx("updateDone"));
     if (!Device.isSample) setTimeout(function () { location.reload(); }, 1200);
@@ -1047,7 +1053,7 @@ const applyState = function (state, isNewAnswer = 1) {
     if (isLoginOpen) return;
 
     lastState = state;
-    if (updateForm.step === "starting" && state.uptime < updateForm.uptimeBefore) finishUpdate();
+    if (updateForm.step === "starting" && hasStartedAgain(state)) finishUpdate();
     // WHY: the first answer tells which sensors the board has (the page is made for them)
     if (!view.scrollBox || shapeOf(state) !== view.shape) buildView();
     setStatus(Device.isSample ? "sample" : "live");

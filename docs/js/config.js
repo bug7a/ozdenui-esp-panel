@@ -32,7 +32,7 @@ const CONFIG = {
     firmwareManifest: "firmware/manifest.json",
 
     // *** THE PROJECT:
-    version: "0.1.1",
+    version: "0.1.2",
     // The repository is opened at the release (../plan.md): until then these links lead nowhere
     githubURL: "https://github.com/bug7a/ozdenui-esp-panel",
     useTemplateURL: "https://github.com/bug7a/ozdenui-esp-panel/generate",
@@ -65,8 +65,8 @@ const CONFIG = {
         { path: "/basic/basic.min.js", bytes: 49068, gzipBytes: 15540 },
         { path: "/basic/basic.min.css", bytes: 4135, gzipBytes: 1053 },
         { path: "/comp/components.min.js", bytes: 87115, gzipBytes: 24421 },
-        { path: "/device.js", bytes: 6948, gzipBytes: 2675 },
-        { path: "/panel.js", bytes: 30059, gzipBytes: 9885 },
+        { path: "/device.js", bytes: 7008, gzipBytes: 2700 },
+        { path: "/panel.js", bytes: 30120, gzipBytes: 9901 },
         { path: "/basic/LICENSE", bytes: 608, gzipBytes: 412 },
     ],
 
