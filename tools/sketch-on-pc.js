@@ -132,6 +132,19 @@ const makeRoomForABrowser = function () {
     fs.writeFileSync(file, replaceOnce(fs.readFileSync(file, "utf8"), "listen(sock, 1)", "listen(sock, 16)"));
 };
 
+// WHY: the C library of a new Linux (glibc 2.38) has strlcpy() and strlcat(), and the emulation declares and writes its
+// own: the compiler stops at the two.
+const useStrlOfLinux = function () {
+    const file = path.join(HOST, "common/mock.h");
+    const declared = /^[ \t]*size_t strlcat\([^;]*;\s*size_t strlcpy\([^;]*;[ \t]*$/m;
+    const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+    const own = declared.exec(text);
+    if (!own) throw new Error("mock.h has no strlcat() and strlcpy() any more: look at tools/sketch-on-pc.js");
+    const chosen = "#if defined(__GLIBC__) && (__GLIBC__ > 2 || __GLIBC_MINOR__ >= 38)\n#define HAVE_STRLCAT\n#define HAVE_STRLCPY\n#else\n" + own[0] + "\n#endif";
+    // string.h first: __GLIBC__ comes with it
+    fs.writeFileSync(file, "#include <string.h>\n" + text.replace(own[0], function () { return chosen; }));
+};
+
 const makeCoreCopy = function () {
 
     if (fs.existsSync(HOST)) return;
@@ -151,6 +164,7 @@ const makeCoreCopy = function () {
         fs.writeFileSync(file, text);
     });
     makeRoomForABrowser();
+    useStrlOfLinux();
 
 };
 
@@ -163,7 +177,7 @@ const makeProgram = function (name, sketchFolder) {
     // WHY: the folder of the original sketch is another one, and an error must still show the line of the code here
     code = code.replace(/^#line .*$/gm, "");
 
-    const folder = path.join(WORK, name);
+    const folder = path.join(WORK, "sketches", name); // WHY not in WORK: only on Windows the program has another name (.exe)
     fs.mkdirSync(folder, { recursive: true });
     fs.writeFileSync(path.join(folder, name + ".ino"), code);
     fs.copyFileSync(path.join(PROJECT, "ozdenui-panel/web_files.h"), path.join(folder, "web_files.h"));
