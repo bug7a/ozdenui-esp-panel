@@ -347,6 +347,9 @@ Every change runs the checks on GitHub: the sketch compiles for the four chips (
 ESP8266), and the page is tried in a browser against the ESP8266 sketch itself, running as a program: the first run,
 the password, your own lines, the update, a router that goes away.
 
+On a real board: v0.1.0 ran on an ESP8266 (ESP-12, 4 MB): the first run with a phone, the password, the LED and an update
+over Wi-Fi. The ESP32, ESP32-S3 and ESP32-C3 compile, but nobody has written yet that they ran.
+
 What no program can show is a real radio, a real relay and your phone. When your board does something else than this page
 says, open an issue with its name and what the Serial Monitor writes.
 
