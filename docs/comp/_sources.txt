@@ -1,0 +1,10 @@
+# Made by _make-standalone.sh (repository root). Do not edit: run the script again.
+# <file in comp/> <- <its source in the repository>
+components.min.js <- comp/tooltip.js
+components.min.js <- comp/smart-button.js
+components.min.js <- comp/toast.js
+components.min.js <- comp/spark-line-box.js
+components.min.js <- comp/toggle.js
+components.min.js <- comp/slider-field.js
+components.min.js <- comp/text-field.js
+components.min.js <- comp/password-field.js

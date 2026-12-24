@@ -1,0 +1,77 @@
+# Every push: the sketch compiles for the four chips (as it is, and with the examples in it), and the page is tried in a
+# hidden Chrome against the drawn board and against the ESP8266 sketch itself, running as a program.
+# A tag (v0.1.0): the firmware files go to the release of that tag.
+name: checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  ESP8266_INDEX: https://arduino.esp8266.com/stable/package_esp8266com_index.json
+  ESP8266_CORE: esp8266:esp8266@3.1.2
+  ESP32_CORE: esp32:esp32@3.3.12
+
+jobs:
+
+  firmware:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: The Arduino cores
+        run: |
+          arduino-cli config init --additional-urls "$ESP8266_INDEX"
+          arduino-cli core update-index
+          arduino-cli core install "$ESP8266_CORE"
+          arduino-cli core install "$ESP32_CORE"
+      - name: Every chip
+        run: node tools/compile-all.js
+      - name: Every chip, with the examples
+        run: node tools/compile-all.js --examples
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: firmware
+
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: The Arduino core of the ESP8266, and the browser driver
+        run: |
+          arduino-cli config init --additional-urls "$ESP8266_INDEX"
+          arduino-cli core update-index
+          arduino-cli core install "$ESP8266_CORE"
+          npm install --no-save puppeteer-core
+      - name: The page goes into the sketch
+        run: node tools/make-web-files.js
+      - name: The page on the drawn board
+        run: node tools/check.js
+      - name: The sketch as a program
+        run: node tools/sketch-on-pc.js "$RUNNER_TEMP/emu"
+      - name: The page on the sketch itself
+        run: node tools/check.js --sketch "$RUNNER_TEMP/emu"
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [firmware, page]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: firmware
+      - name: The release of this tag, with the firmware files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" firmware/*.bin --clobber

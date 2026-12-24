@@ -1,0 +1,11 @@
+# WHY: your Wi-Fi password is in it
+arduino_secrets.h
+
+# Made by the tools and the editors
+/build/
+/firmware/
+/ozdenui-panel/build/
+/.pio/
+/.vscode/
+node_modules/
+.DS_Store

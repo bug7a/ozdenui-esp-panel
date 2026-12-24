@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <title>OzdenUI ESP Panel – A web panel your board serves by itself</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Upload one sketch to an ESP32 or an ESP8266 and open its address: live graphs, switches, sliders and buttons, from a 53 KB page in the flash of the board. No app, no cloud, no library to install.">
+    <meta name="keywords" content="ESP32, ESP8266, ESP32 web server, ESP32 dashboard, ESP8266 web panel, Arduino, web interface, basic.js, no library">
+    <meta name="author" content="Bugra Ozden">
+    <meta name="theme-color" content="#08110E">
+
+    <meta name="robots" content="index, follow, max-image-preview:large">
+
+    <!-- SEO: The page has two languages at the same address: ?lang=tr / ?lang=en (js/site.js, the default one has no ?lang).
+         canonical is added by js/site.js: it is different for each language.
+         The published address is CONFIG.siteURL (js/config.js), here (link previews do not run JavaScript) and in sitemap.xml.
+         The <noscript> part and the JSON-LD are made from js/texts.js: keep them the same when the texts change. -->
+    <link rel="alternate" hreflang="en" href="https://bug7a.github.io/ozdenui-esp-panel/">
+    <link rel="alternate" hreflang="tr" href="https://bug7a.github.io/ozdenui-esp-panel/?lang=tr">
+    <link rel="alternate" hreflang="x-default" href="https://bug7a.github.io/ozdenui-esp-panel/">
+
+    <!-- SOCIAL (link preview) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OzdenUI ESP Panel">
+    <meta property="og:title" content="OzdenUI ESP Panel – A web panel your board serves by itself">
+    <meta property="og:description" content="Upload one sketch to an ESP32 or an ESP8266 and open its address: live graphs, switches, sliders and buttons, from a 53 KB page in the flash of the board. No app, no cloud, no library to install.">
+    <meta property="og:url" content="https://bug7a.github.io/ozdenui-esp-panel/">
+    <meta property="og:image" content="https://bug7a.github.io/ozdenui-esp-panel/images/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="A drawn ESP32 board next to a phone that shows its live panel: graphs, a switch for the LED and a brightness slider.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:locale:alternate" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- STRUCTURED DATA (schema.org) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "OzdenUI ESP Panel",
+        "description": "Upload one sketch to an ESP32 or an ESP8266 and open its address: live graphs, switches, sliders and buttons, from a 53 KB page in the flash of the board. No app, no cloud, no library to install.",
+        "programmingLanguage": ["C++", "JavaScript"],
+        "runtimePlatform": ["ESP32", "ESP8266", "Arduino"],
+        "codeRepository": "https://github.com/bug7a/ozdenui-esp-panel",
+        "url": "https://bug7a.github.io/ozdenui-esp-panel/",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0",
+        "isAccessibleForFree": true,
+        "inLanguage": [
+            "en",
+            "tr"
+        ],
+        "keywords": "ESP32 web server, ESP8266 web panel, Arduino, basic.js",
+        "author": {
+            "@type": "Person",
+            "name": "Buğra Özden",
+            "url": "https://bug7a.github.io/",
+            "sameAs": [
+                "https://github.com/bug7a/",
+                "https://www.linkedin.com/in/bugra-ozden/"
+            ]
+        }
+    }
+    </script>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><!-- The star jasmine of the logo of OzdenUI ESP PANEL -->
+
+    <!-- LIBRARY FILES (the basic folder of the repository; _make-standalone.sh makes a copy that works alone) -->
+    <link rel="preload" href="basic/font/open-sans/OpenSans-Regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="preload" href="basic/font/open-sans/OpenSans-Bold.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="basic/basic.min.css">
+    <script src="basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
+    <script src="basic/scroll-bar.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- COMPONENT FILES -->
+    <script src="comp/components.min.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- SITE FILES -->
+    <script src="js/config.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/texts.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/samples.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/icons.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/theme.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/parts.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/code-highlight.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/board-drawing.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/knob.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/header.js" type="text/javascript" charset="utf-8"></script>
+
+    <!-- SECTION FILES -->
+    <script src="js/sections/hero.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/demo.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/why.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/how.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/size.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/setup.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/own.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/wall.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/install.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/api.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/boards.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/fit.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/faq.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/end.js" type="text/javascript" charset="utf-8"></script>
+    <script src="js/sections/footer.js" type="text/javascript" charset="utf-8"></script>
+
+    <script src="js/site.js" type="text/javascript" charset="utf-8"></script>
+
+    <!--
+
+    /* Bismillah */
+
+    OZDENUI ESP PANEL WEBSITE (2026-11-05)
+    - The page of the panel of ozdenui-esp-panel/: the sister of webpage-tauri and webpage-game-ui (the same theme, header and
+      build). The sites are not mixed (the user, 2026-11-04).
+    - Written for the first release (the user, 2026-11-05): plan.md lists what the project must have before the project
+      and this site are published.
+    - The whole page is drawn with basic.js. The demo (demo/) is the real page of the panel, answering a drawn board.
+    - Texts: js/texts.js  |  Code: js/samples.js  |  Settings: js/config.js  |  Colors: js/theme.js
+    - The flow of the page: js/site.js -> SiteApp.build()
+
+    -->
+
+    <style>
+
+        /* The text shown when JavaScript is off */
+        .noscript-box {
+            position: absolute;
+            left: 0px;
+            top: 0px;
+            height: 100%;
+            overflow: auto; /* WHY: basic.css turns off the scrolling of <body>. */
+            width: 100%;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            font-family: opensans;
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(0, 0, 0, 0.82);
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <noscript>
+        <div class="noscript-box">
+            <div style="max-width: 760px; margin: 0 auto; text-align: left;">
+                <p><a href="?lang=tr" hreflang="tr" lang="tr" style="color: inherit;">Türkçe</a></p>
+                <h1>Your board serves its own panel</h1>
+                <p>Upload one sketch to an ESP32 or an ESP8266 and open its address on your phone: a live graph for every sensor, and a switch, a slider or a button for what you want to control. The page is in the flash of the board, and it is only 53 KB.</p>
+                <p>v0.1.0 · ESP32 · ESP8266 · Arduino · no library to install · no app, no cloud, no account · Apache 2.0</p>
+                <h2>A panel with nothing around it</h2>
+                <ul>
+                    <li><b>Nothing to install.</b> Only the Arduino core of your board: no library, no file system plugin, no app on the phone.</li>
+                    <li><b>No cloud, no account.</b> The page and the values stay on your network. With no network around, the board opens its own.</li>
+                    <li><b>Only the sensors you have.</b> A sensor the board does not have is not in its answer, and the page makes no graph for it.</li>
+                    <li><b>Two chips, one sketch.</b> The same file for an ESP32 and an ESP8266.</li>
+                    <li><b>Made for the phone.</b> Large switches and clear numbers, in English or Turkish.</li>
+                    <li><b>Try it with no board.</b> Open web/index.htm on your computer: the values are made up, the switches still answer.</li>
+                </ul>
+                <h2>One upload carries the code and the page</h2>
+                <p>The page is compiled into the sketch as gzipped bytes. The board sends them as they are, the browser unpacks them, and then the page asks for the values once a second with GET /api/state.</p>
+                <h2>No Wi-Fi password in the code</h2>
+                <ol>
+                    <li><b>Join its network.</b> A new board opens ozdenui-panel (password 12345678).</li>
+                    <li><b>Choose your Wi-Fi.</b> The page opens by itself and lists the networks around the board.</li>
+                    <li><b>Open it at home.</b> From now on it is at ozdenui-panel.local, or at the number its page shows.</li>
+                </ol>
+                <h2>One line for a sensor, one line for a switch</h2>
+                <p>You write only C++. The page draws what the board tells it, so a new sensor needs no web code and no new page.</p>
+                <h2>Once it is up, it stays up</h2>
+                <p>Update over Wi-Fi from the panel, a password for the panel and the API, and a board that comes back by itself after a power cut.</p>
+                <h2>Three ways to put it on a board</h2>
+                <ul>
+                    <li><b>From the browser.</b> Chrome or Edge on a computer: connect the board and press Install.</li>
+                    <li><b>With the Arduino IDE.</b> Open ozdenui-panel/ozdenui-panel.ino, choose your board and press Upload.</li>
+                    <li><b>From the terminal.</b> With arduino-cli, or with PlatformIO.</li>
+                </ul>
+                <h2>Plain JSON, for anything that can read it</h2>
+                <p>GET /api/info tells your sensors and switches, GET /api/state gives the values, POST /api/set changes the LED, its brightness and your switches, POST /api/restart restarts the board.</p>
+                <p>OzdenUI ESP Panel is a community project with a basic.js interface, not a product of Espressif or Arduino. Made with <a href="https://bug7a.github.io/basic.js/" style="color: inherit;">basic.js</a>, as this page. Apache 2.0.</p>
+            </div>
+        </div>
+    </noscript>
+
+</body>
+
+</html>

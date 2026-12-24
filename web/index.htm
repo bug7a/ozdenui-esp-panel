@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+
+        <title>ozdenui-panel</title>
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#F4F5F2">
+        <!-- WHY an empty icon: the board answers one question at a time; a favicon.ico question would slow the page -->
+        <link rel="icon" href="data:,">
+
+        <!-- LIBRARY FILES (WHY no font preloads: the page uses the fonts of the device, see the style below) -->
+        <link rel="stylesheet" type="text/css" href="basic/basic.min.css">
+        <script src="basic/basic.min.js" type="text/javascript" charset="utf-8"></script>
+
+        <!-- COMPONENT FILES -->
+        <script src="comp/components.min.js" type="text/javascript" charset="utf-8"></script>
+
+        <!-- THE PAGE -->
+        <script src="device.js" type="text/javascript" charset="utf-8"></script>
+        <script src="panel.js" type="text/javascript" charset="utf-8"></script>
+
+        <style>
+            /* WHY the fonts of the device: Open Sans is 119 KB, more than twice the rest of the page together.
+               A font that no object uses is never downloaded, so the board does not even keep it. */
+            body, body * { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important; }
+            [style*="opensans-bold"] { font-weight: 700 !important; }
+        </style>
+
+    </head>
+    <body>
+    </body>
+</html>
